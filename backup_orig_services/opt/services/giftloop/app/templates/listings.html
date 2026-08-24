@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Marketplace</h2>
+<h3>Sell a gift code</h3>
+<form method="post" action="{{ request.script_root }}/listings">
+  <input name="title" placeholder="title">
+  <textarea name="content" placeholder="gift code content (revealed to buyer only)"></textarea>
+  <input name="price" placeholder="price in credit">
+  <button>Create listing</button>
+</form>
+<h3>Open listings{% if q %} <span class="muted">— filtered by “{{ q }}”</span>{% endif %}</h3>
+<table>
+  <tr><th>#</th><th>Title</th><th>Price</th><th>Seller</th></tr>
+  {% for l in listings %}
+  <tr>
+    <td><a href="{{ request.script_root }}/listings/{{ l["id"] }}">{{ l["id"] }}</a></td>
+    <td>{{ l["title"] }}</td><td>{{ l["price"] }}</td><td>{{ l["seller"] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

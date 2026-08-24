@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Listing #{{ l["id"] }} — {{ l["title"] }}</h2>
+<p>Price: <b>{{ l["price"] }}</b> credit · Seller: {{ l["seller_name"] }}</p>
+{% if owned %}
+<h3>Gift code content</h3>
+<pre>{{ l["content"] }}</pre>
+{% else %}
+<p class="muted">Content is revealed after purchase.</p>
+<form method="post" action="{{ request.script_root }}/listings/{{ l["id"] }}/buy">
+  <button>Buy for {{ l["price"] }} credit</button>
+</form>
+{% endif %}
+{% endblock %}

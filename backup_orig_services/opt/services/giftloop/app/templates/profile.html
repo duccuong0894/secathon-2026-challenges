@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profile</h2>
+<h3>About you</h3>
+<form method="post" action="{{ request.script_root }}/profile">
+  <textarea name="bio" placeholder="a few words about you (private)">{{ user["bio"] }}</textarea>
+  <button>Save bio</button>
+</form>
+<h3>Marketplace preferences</h3>
+<form method="post" action="{{ request.script_root }}/profile">
+  <input name="filter" placeholder="default listing filter, e.g. gift" value="{{ user['filter_pref'] }}">
+  <button>Save filter</button>
+</form>
+{% endblock %}

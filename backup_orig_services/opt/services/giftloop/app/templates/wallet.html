@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Wallet</h2>
+<p>Balance: <b>{{ user["balance"] }}</b> credit</p>
+<h3>Redeem a promo voucher</h3>
+<p class="muted">Company promo code for new joiners: <code>{{ promo }}</code> (one per account)</p>
+<form method="post" action="{{ request.script_root }}/wallet/redeem">
+  <input name="code" placeholder="voucher code">
+  <button>Redeem</button>
+</form>
+<h3>Redemption history</h3>
+<table>
+  <tr><th>Code</th><th>Amount</th><th>Status</th></tr>
+  {% for r in redemptions %}
+  <tr><td>{{ r["code"] }}</td><td>{{ r["amount"] }}</td><td>{{ r["status"] }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

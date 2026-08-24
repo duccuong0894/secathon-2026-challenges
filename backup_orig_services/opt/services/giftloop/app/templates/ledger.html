@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ledger</h2>
+<p>Partner API key: <code>{{ api_key }}</code></p>
+<p class="muted">
+  Signed gateway: <code>POST /ledger/api</code> with fields
+  <code>action, from, to, amount, note, sig</code> — <code>sig</code> is
+  HMAC-SHA256 of the canonical query string (<code>k=v&amp;...</code>, fields in
+  the order given, <code>sig</code> excluded) under your API key.
+  Supported actions: <code>statement</code>, <code>transfer</code>.
+</p>
+<table>
+  <tr><th>#</th><th>Delta</th><th>Note</th><th>Time</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r["id"] }}</td><td>{{ r["delta"] }}</td><td>{{ r["note"] }}</td><td>{{ r["ts"] }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My orders</h2>
+<table>
+  <tr><th>#</th><th>Title</th><th>Price</th><th>Content</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o["id"] }}</td><td>{{ o["title"] }}</td><td>{{ o["price"] }}</td><td><pre>{{ o["content"] }}</pre></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

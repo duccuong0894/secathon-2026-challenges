@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Factotum, trợ lý AI nội bộ cho đội kỹ thuật.">
+<title>Factotum</title>
+<link rel="icon" type="image/png" href="{{ base }}/static/favicon.png">
+<link rel="apple-touch-icon" href="{{ base }}/static/apple-touch-icon.png">
+<link rel="stylesheet" href="{{ base }}/static/app.css">
+<script>window.__FACTOTUM_BASE__="{{ base }}";</script>
+<script src="{{ base }}/static/app.js" defer></script>
+</head>
+<body>
+
+
+
+
+<main id="auth-view" class="auth-split" data-view="auth">
+
+  
+  <aside class="auth-brand">
+    <div class="auth-brand-logo">
+      <img class="brand-logo brand-logo-lg" src="{{ base }}/static/logo.png" alt="Logo Factotum" width="44" height="44">
+      <span>Factotum</span>
+    </div>
+
+    <div class="stack stack-4">
+      <p class="auth-brand-tagline">Trợ lý AI nội bộ cho đội kỹ thuật của bạn.</p>
+      <p class="auth-brand-note">
+        Nghiên cứu tài liệu, hỏi đáp trên kho văn bản của bạn và chạy báo cáo —
+        tất cả trong một không gian làm việc, chạy hoàn toàn ngoại tuyến.
+      </p>
+    </div>
+
+    <p class="auth-brand-note text-faint">Một tiến trình · một cổng · không phụ thuộc mạng ngoài.</p>
+  </aside>
+
+  
+  <section class="auth-form-panel" aria-labelledby="auth-form-title">
+    <div class="auth-form">
+      <div>
+        <h1 id="auth-form-title" class="auth-form-title">Chào mừng trở lại</h1>
+        <p class="auth-form-hint">Đăng nhập để mở không gian làm việc, hoặc tạo tài khoản mới.</p>
+      </div>
+
+      
+      <div class="tabs" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký">
+        <button type="button" class="tab is-active" id="auth-tab-login"
+                role="tab" aria-selected="true" aria-controls="login-form"
+                data-auth-tab="login">Đăng nhập</button>
+        <button type="button" class="tab" id="auth-tab-register"
+                role="tab" aria-selected="false" aria-controls="register-form"
+                data-auth-tab="register">Đăng ký</button>
+      </div>
+
+      
+      <form id="login-form" class="stack stack-4" data-auth-form="login"
+            role="tabpanel" aria-labelledby="auth-tab-login" novalidate>
+        <div class="field">
+          <label class="field-label" for="login-username">Tên đăng nhập</label>
+          <input class="field-input" id="login-username" name="username" type="text"
+                 autocomplete="username" placeholder="ten_nguoi_dung" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="login-password">Mật khẩu</label>
+          <input class="field-input" id="login-password" name="password" type="password"
+                 autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <p class="field-error is-hidden" id="login-error" data-role="error" aria-live="polite"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">Đăng nhập</button>
+      </form>
+
+      
+      <form id="register-form" class="stack stack-4 is-hidden" data-auth-form="register"
+            role="tabpanel" aria-labelledby="auth-tab-register" novalidate hidden>
+        <div class="field">
+          <label class="field-label" for="register-username">Tên đăng nhập</label>
+          <input class="field-input" id="register-username" name="username" type="text"
+                 autocomplete="username" placeholder="3–32 ký tự: a-z 0-9 _ -" required>
+          <span class="field-hint">Dùng chữ thường, số, gạch dưới hoặc gạch nối.</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="register-password">Mật khẩu</label>
+          <input class="field-input" id="register-password" name="password" type="password"
+                 autocomplete="new-password" placeholder="••••••••" required>
+        </div>
+        <p class="field-error is-hidden" id="register-error" data-role="error" aria-live="polite"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="register-submit">Tạo tài khoản</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+
+
+
+<div id="app-view" class="app-shell is-hidden" data-view="app">
+
+  
+  <aside class="sidebar" aria-label="Điều hướng chính">
+    <div class="sidebar-brand">
+      <img class="brand-logo" src="{{ base }}/static/logo.png" alt="Logo Factotum" width="28" height="28">
+      <span class="sidebar-brand-text">Factotum</span>
+    </div>
+
+    <p class="sidebar-section-label">Không gian làm việc</p>
+    <nav class="sidebar-nav" id="primary-nav">
+      <a class="nav-link is-active" id="nav-research" href="#research"
+         data-nav="research" aria-current="page">
+        <span class="nav-link-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <span class="nav-link-label">Research</span>
+      </a>
+
+      <a class="nav-link" id="nav-docs" href="#docs" data-nav="docs">
+        <span class="nav-link-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 3 14 8 19 8"></polyline>
+            <line x1="9" y1="13" x2="15" y2="13"></line>
+            <line x1="9" y1="17" x2="15" y2="17"></line>
+          </svg>
+        </span>
+        <span class="nav-link-label">Docs</span>
+      </a>
+
+      <a class="nav-link" id="nav-runner" href="#runner" data-nav="runner">
+        <span class="nav-link-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 6 9 12 4 18"></polyline>
+            <line x1="12" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </span>
+        <span class="nav-link-label">Runner</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p class="sidebar-section-label">Trạng thái</p>
+      <span class="badge badge-engine is-rules-fallback" id="sidebar-engine" data-role="engine">Rules</span>
+    </div>
+  </aside>
+
+  
+  <header class="topbar">
+    <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Mở/đóng thanh điều hướng">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <span class="topbar-title" id="panel-title" data-role="panel-title">Research</span>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-actions">
+      
+      <span class="badge badge-neutral" id="health-pill" data-role="health" aria-live="polite"
+            title="Trạng thái dịch vụ">Đang kiểm tra…</span>
+
+      
+      <button type="button" class="sidebar-toggle" id="theme-toggle"
+              aria-label="Chuyển giao diện sáng/tối" aria-pressed="false">
+        <span class="theme-icon-light" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.9" y1="4.9" x2="7" y2="7"></line>
+            <line x1="17" y1="17" x2="19.1" y2="19.1"></line>
+            <line x1="4.9" y1="19.1" x2="7" y2="17"></line>
+            <line x1="17" y1="7" x2="19.1" y2="4.9"></line>
+          </svg>
+        </span>
+        <span class="theme-icon-dark is-hidden" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </span>
+      </button>
+
+      
+      <div class="row row-2" style="position: relative;">
+        <button type="button" class="btn btn-sm" id="user-menu-btn"
+                aria-haspopup="true" aria-expanded="false" aria-controls="user-menu">
+          <span class="nav-link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+          </span>
+          <span id="current-user" data-role="username">khách</span>
+        </button>
+
+        <div class="popover is-hidden" id="user-menu" role="menu" aria-labelledby="user-menu-btn"
+             style="right: 0; top: calc(100% + 6px);">
+          <button type="button" class="btn btn-ghost btn-block btn-sm" id="logout-btn" role="menuitem">
+            <span class="nav-link-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </span>
+            <span>Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <main class="workspace">
+    <div class="workspace-inner">
+
+      
+      <section class="workspace-panel" id="panel-research" data-panel="research"
+               aria-labelledby="research-heading">
+        <header class="workspace-header">
+          <div>
+            <h1 id="research-heading">Research</h1>
+            <p class="workspace-subtitle">Gửi một câu hỏi kèm nguồn để tác nhân tóm tắt và lần vết các bước.</p>
+          </div>
+          <span class="badge badge-engine is-rules-fallback" id="research-engine" data-role="engine">Rules</span>
+        </header>
+
+        <div class="card">
+          <div class="card-body">
+            <form id="research-form" class="stack stack-4">
+              <div class="field">
+                <label class="field-label" for="research-input">Câu hỏi nghiên cứu</label>
+                <textarea class="field-input" id="research-input" name="message"
+                          placeholder="Hỏi kèm một URL để tóm tắt, ví dụ: tóm tắt trang này …"></textarea>
+              </div>
+              <div class="row row-2 wrap">
+                <button class="btn btn-primary" type="submit" id="research-send">
+                  <span class="nav-link-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </span>
+                  <span>Gửi</span>
+                </button>
+                <button class="btn" type="reset" id="research-clear">Xóa</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Kết quả</span>
+          </div>
+          <div class="card-body">
+            <p id="research-reply" data-role="reply" class="text-muted">Chưa có kết quả.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Dòng thời gian các bước</span>
+          </div>
+          <div class="card-body">
+            <div class="trace" id="research-trace" data-role="trace" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="workspace-panel is-hidden" id="panel-docs" data-panel="docs"
+               aria-labelledby="docs-heading" hidden>
+        <header class="workspace-header">
+          <div>
+            <h1 id="docs-heading">Docs</h1>
+            <p class="workspace-subtitle">Tạo tài liệu, mở để đọc và hỏi trợ lý về nội dung của bạn.</p>
+          </div>
+        </header>
+
+        <div class="workspace-grid">
+          
+          <div class="card">
+            <div class="card-header"><span class="card-title">Tạo tài liệu</span></div>
+            <div class="card-body">
+              <form id="doc-create-form" class="stack stack-4">
+                <div class="field">
+                  <label class="field-label" for="doc-title">Tiêu đề</label>
+                  <input class="field-input" id="doc-title" name="title" type="text"
+                         placeholder="Tiêu đề tài liệu" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="doc-body">Nội dung</label>
+                  <textarea class="field-input" id="doc-body" name="body"
+                            placeholder="Nội dung tài liệu…"></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit" id="doc-create-submit">Lưu tài liệu</button>
+              </form>
+            </div>
+          </div>
+
+          
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Tài liệu của tôi</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="doc-refresh"
+                      aria-label="Tải lại danh sách tài liệu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-body">
+              <ul class="stack stack-2" id="doc-list" data-role="doc-list" style="list-style: none; padding: 0;">
+                <li class="text-muted text-sm">Chưa có tài liệu nào.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" id="doc-view-title" data-role="doc-title">Trình xem tài liệu</span>
+            <span class="badge badge-neutral" id="doc-view-id" data-role="doc-id"></span>
+          </div>
+          <div class="card-body">
+            <pre id="doc-view-body" data-role="doc-body" class="text-muted">Chọn một tài liệu để xem.</pre>
+          </div>
+        </div>
+
+        
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Trợ lý</span>
+            <span class="badge badge-engine is-rules-fallback" id="assistant-engine" data-role="engine">Rules</span>
+          </div>
+          <div class="card-body stack stack-4">
+            <div class="field">
+              <label class="field-label" for="assistant-message">Hỏi trợ lý</label>
+              <input class="field-input" id="assistant-message" name="message" type="text"
+                     placeholder="Đặt câu hỏi về tài liệu đang mở…">
+            </div>
+
+            <div class="row row-2 wrap" role="group" aria-label="Hành động trợ lý">
+              <button class="btn btn-primary" type="button" id="assistant-ask">Hỏi</button>
+              <button class="btn" type="button" id="assistant-summarize">Tóm tắt</button>
+            </div>
+
+            <div class="row row-2 wrap" role="group" aria-label="Tùy chọn định dạng câu trả lời">
+              <button class="btn btn-sm" type="button" id="toggle-cite"
+                      aria-pressed="false" data-toggle="cite">Trích dẫn nguồn</button>
+              <button class="btn btn-sm" type="button" id="toggle-bullets"
+                      aria-pressed="false" data-toggle="bullets">Gạch đầu dòng</button>
+            </div>
+
+            <div class="card card-muted">
+              <div class="card-body">
+                <p id="assistant-reply" data-role="reply">Chưa có câu trả lời.</p>
+              </div>
+            </div>
+
+            <div class="trace" id="assistant-trace" data-role="trace" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="workspace-panel is-hidden" id="panel-runner" data-panel="runner"
+               aria-labelledby="runner-heading" hidden>
+        <header class="workspace-header">
+          <div>
+            <h1 id="runner-heading">Runner</h1>
+            <p class="workspace-subtitle">Xin phiếu quyền báo cáo rồi xem báo cáo của chính bạn.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Phiếu quyền báo cáo</span></div>
+          <div class="card-body stack stack-4">
+            <p class="card-muted">Yêu cầu một phiếu quyền có chữ ký để chạy báo cáo cho tài khoản của bạn.</p>
+            <div class="row row-2 wrap">
+              <button class="btn btn-primary" type="button" id="grant-request">Xin phiếu quyền</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="grant-copy"
+                      aria-label="Sao chép phiếu quyền">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="field">
+              <label class="field-label" for="grant-value">Phiếu quyền</label>
+              <input class="field-input mono" id="grant-value" name="grant" type="text"
+                     data-role="grant" readonly placeholder="Chưa có phiếu quyền.">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Báo cáo của tôi</span>
+            <button class="btn btn-primary btn-sm" type="button" id="report-view">Xem báo cáo</button>
+          </div>
+          <div class="card-body">
+            <pre id="report-output" data-role="report" class="text-muted">Chưa có báo cáo.</pre>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+
+
+
+<div class="toast-region" id="toast-region" data-role="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

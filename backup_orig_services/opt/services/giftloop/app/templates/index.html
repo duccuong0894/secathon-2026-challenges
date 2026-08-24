@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+{% if not user %}
+<h2>Sign in</h2>
+<form method="post" action="{{ request.script_root }}/login">
+  <input name="username" placeholder="username">
+  <input name="password" type="password" placeholder="password">
+  <button>Log in</button>
+</form>
+<h2>Register</h2>
+<form method="post" action="{{ request.script_root }}/register">
+  <input name="username" placeholder="username">
+  <input name="password" type="password" placeholder="password">
+  <button>Create account</button>
+</form>
+{% else %}
+<p>Welcome back. Trade spare gift codes with your colleagues.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+# Bỏ qua toàn bộ file ở thư mục gốc
+/*
+
+# Chỉ giữ lại thư mục backup và các file tài liệu cấu hình
+!/backup_orig_services/
+!/.gitignore
+!/README.md
+
+# Các file rác / cache bên trong backup (nếu có)
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
